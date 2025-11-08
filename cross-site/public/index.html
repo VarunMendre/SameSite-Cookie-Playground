@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Other Site</title>
+  </head>
+  <body>
+    <h1>Other Site 🌐</h1>
+    <a href="http://localhost:4000/show-cookies"
+      >Check main-site cookies (Cross-Site)</a
+    >
+    <br /><br />
+    <button onclick="fetchMain()">
+      Fetch Main Site Cookies via JS (cross-site)
+    </button>
+
+    <script>
+      async function fetchMain() {
+        const res = await fetch("http://localhost:4000/show-cookies", {
+          credentials: "include",
+        });
+        const text = await res.text();
+        alert(text);
+      }
+    </script>
+  </body>
+</html>
